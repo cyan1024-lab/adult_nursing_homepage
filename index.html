@@ -19,24 +19,27 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",sans-serif;
   letter-spacing:-.01em;font-size:19px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;
-  padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  padding-bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:active{transform:scale(.95)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* progress */
 .topbar{position:sticky;top:0;z-index:20;background:var(--white);box-shadow:var(--nav-shadow)}
-.topbar-in{max-width:880px;margin:0 auto;padding:12px 16px 10px;display:flex;align-items:center;gap:16px}
-.topbar .where{font-size:15px;font-weight:700;color:var(--green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topbar .count{margin-left:auto;font-size:15px;font-weight:700;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
-.track{height:6px;background:var(--ceramic)}
+.topbar-in{max-width:880px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
+.home-btn{flex:0 0 auto;background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:50px;padding:6px 16px;min-height:40px;font-size:15px;font-weight:700;transition:all .2s ease}
+.home-btn:disabled{opacity:.35;cursor:default}
+.home-btn:disabled:active{transform:none}
+.topbar .where{flex:1 1 auto;min-width:0;font-size:15px;font-weight:700;color:var(--green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .count{margin-left:0;font-size:15px;font-weight:700;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{height:5px;background:var(--ceramic)}
 .fill{height:100%;background:var(--accent);width:6.6%;transition:width .3s ease}
 
 main{max-width:880px;margin:0 auto;padding:24px 16px 16px}
 .slide{display:none}
 .slide.on{display:block;animation:in .28s ease}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.fill{transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.fill,.nav-fill{transition:none}html{scroll-behavior:auto}}
 
 .kicker{font-size:16px;font-weight:700;color:var(--accent);margin:0 0 6px}
 h1{font-size:40px;line-height:1.25;margin:0 0 8px;color:var(--house);letter-spacing:-.02em}
@@ -84,12 +87,12 @@ ol.num li::before{content:counter(n);position:absolute;left:0;top:1px;width:32px
 .cover .eng{font-family:Georgia,"Iowan Old Style",serif;font-size:20px;color:var(--uplift);margin:0}
 .cover h1{font-size:52px;margin:2px 0 10px}
 .cover .topic{font-size:27px;font-weight:800;color:var(--green);line-height:1.4;margin:0 0 24px}
-.toc{display:grid;gap:10px;margin-top:8px}
-.toc button{display:flex;align-items:center;gap:14px;text-align:left;background:var(--white);border:0;border-radius:12px;
-  box-shadow:var(--shadow);padding:14px 18px;min-height:56px;font-size:18px;font-weight:700;color:var(--ink);transition:transform .2s ease}
-.toc .no{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--light);color:var(--green);
-  display:grid;place-items:center;font-size:15px;font-weight:800}
-.toc .go{margin-left:auto;color:var(--accent);font-weight:800}
+.toc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+.toc button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;background:var(--white);border:0;border-radius:12px;
+  box-shadow:var(--shadow);padding:16px;min-height:112px;font-size:17px;font-weight:700;line-height:1.4;color:var(--ink);transition:transform .2s ease}
+.toc .no{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--light);color:var(--green);
+  display:grid;place-items:center;font-size:16px;font-weight:800}
+.toc .toc-title{display:block}
 
 /* quiz */
 .quiz{background:var(--white);border-radius:12px;box-shadow:var(--shadow);padding:20px;margin:24px 0 16px}
@@ -116,29 +119,28 @@ ol.num li::before{content:counter(n);position:absolute;left:0;top:1px;width:32px
 
 /* bottom nav */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--white);box-shadow:var(--nav-shadow);
-  padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  padding:4px 12px calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .nav-in{max-width:880px;margin:0 auto;display:flex;gap:12px;align-items:center}
-.btn{border-radius:50px;padding:12px 28px;min-height:52px;font-size:17px;font-weight:700;transition:all .2s ease;flex:1}
+.btn{border-radius:50px;padding:6px 20px;min-height:44px;font-size:16px;font-weight:700;transition:all .2s ease;flex:0 0 auto}
+.nav-progress{flex:1 1 auto;height:6px;background:var(--ceramic);border-radius:50px;overflow:hidden}
+.nav-fill{height:100%;background:var(--accent);width:6.6%;border-radius:50px;transition:width .3s ease}
 .btn.prev{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
 .btn.next{background:var(--accent);color:#fff;border:1.5px solid var(--accent)}
 .btn:disabled{opacity:.35;cursor:default}
 .btn:disabled:active{transform:none}
-.dots{display:none}
 
 @media(min-width:768px){
   body{font-size:20px}
   main{padding:40px 24px 24px}
-  .topbar-in{padding:14px 24px 12px}
+  .topbar-in{padding:10px 24px}
   h1{font-size:48px} h2{font-size:36px}
   .cover h1{font-size:64px}.cover .topic{font-size:32px}
   .grid.two{grid-template-columns:1fr 1fr}
   .card,.quiz{padding:24px}
-  .btn{flex:0 0 auto;min-width:180px}
-  .nav-in{justify-content:space-between}
-  .dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:340px}
-  .dots button{width:36px;height:36px;border:0;background:transparent;display:grid;place-items:center;padding:0}
-  .dots i{display:block;width:9px;height:9px;border-radius:50%;background:var(--ceramic);border:1px solid rgba(0,0,0,.15)}
-  .dots button.on i{background:var(--accent);border-color:var(--accent);width:12px;height:12px}
+  .btn{min-width:140px}
+  .toc{grid-template-columns:repeat(4,1fr);gap:14px}
+  .toc button{min-height:132px;padding:18px;font-size:18px}
+  .toc .no{width:42px;height:42px;font-size:17px}
 }
 </style>
 </head>
@@ -147,6 +149,7 @@ ol.num li::before{content:counter(n);position:absolute;left:0;top:1px;width:32px
 <header class="topbar">
   <div class="topbar-in">
     <span class="where" id="where">성인간호학 5 · 01. 근골격계 구조와 기능</span>
+    <button class="home-btn" id="home" type="button" disabled>처음으로</button>
     <span class="count" id="count">1 / 15</span>
   </div>
   <div class="track"><div class="fill" id="fill"></div></div>
@@ -662,7 +665,7 @@ ol.num li::before{content:counter(n);position:absolute;left:0;top:1px;width:32px
 <nav class="nav" aria-label="화면 이동">
   <div class="nav-in">
     <button class="btn prev" id="prev" type="button">← 이전</button>
-    <div class="dots" id="dots"></div>
+    <div class="nav-progress" id="navProgress" role="progressbar" aria-label="수업 진행" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1"><div class="nav-fill" id="navFill"></div></div>
     <button class="btn next" id="next" type="button">다음 →</button>
   </div>
 </nav>
@@ -672,19 +675,15 @@ ol.num li::before{content:counter(n);position:absolute;left:0;top:1px;width:32px
   var slides=[].slice.call(document.querySelectorAll('.slide'));
   var i=0, prev=document.getElementById('prev'), next=document.getElementById('next'),
       count=document.getElementById('count'), fill=document.getElementById('fill'),
-      where=document.getElementById('where'), dots=document.getElementById('dots'),
+      where=document.getElementById('where'), home=document.getElementById('home'),
+      navFill=document.getElementById('navFill'), navProgress=document.getElementById('navProgress'),
       toc=document.getElementById('toc');
 
   slides.forEach(function(s,idx){
-    var d=document.createElement('button');
-    d.type='button'; d.setAttribute('aria-label',(idx+1)+'번 화면: '+s.dataset.title);
-    d.innerHTML='<i></i>';
-    d.addEventListener('click',function(){go(idx);});
-    dots.appendChild(d);
     if(idx>0){
       var t=document.createElement('button');
       t.type='button';
-      t.innerHTML='<span class="no">'+idx+'</span><span>'+s.dataset.title+'</span><span class="go">→</span>';
+      t.innerHTML='<span class="no">'+idx+'</span><span class="toc-title">'+s.dataset.title+'</span>';
       t.addEventListener('click',function(){go(idx);});
       toc.appendChild(t);
     }
@@ -693,14 +692,17 @@ ol.num li::before{content:counter(n);position:absolute;left:0;top:1px;width:32px
   function go(n){
     i=Math.max(0,Math.min(slides.length-1,n));
     slides.forEach(function(s,idx){s.classList.toggle('on',idx===i);});
-    [].forEach.call(dots.children,function(d,idx){d.classList.toggle('on',idx===i);});
     count.textContent=(i+1)+' / '+slides.length;
     fill.style.width=((i+1)/slides.length*100)+'%';
+    navFill.style.width=((i+1)/slides.length*100)+'%';
+    navProgress.setAttribute('aria-valuenow',i+1);
+    home.disabled=i===0;
     where.textContent=i===0?'성인간호학 5 · 01. 근골격계 구조와 기능':slides[i].dataset.title;
     prev.disabled=i===0;
     next.textContent=i===slides.length-1?'처음으로':'다음 →';
     window.scrollTo(0,0);
   }
+  home.addEventListener('click',function(){go(0);});
   prev.addEventListener('click',function(){go(i-1);});
   next.addEventListener('click',function(){go(i===slides.length-1?0:i+1);});
   document.addEventListener('keydown',function(e){
